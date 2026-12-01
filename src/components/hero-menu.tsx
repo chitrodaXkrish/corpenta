@@ -24,7 +24,7 @@ const studentLinks=[
   {label:"Dashboard",href:"/student/dashboard"},
   {label:"My courses",href:"/student/my-courses"},
   {label:"Student market notes",href:"/student/market-scenarios"},
-  {label:"Live classes",href:"/student/live-classes"},
+  {label:"Power Hour Session",href:"/student/live-classes"},
   {label:"Profile",href:"/student/profile"},
 ];
 const legalLinks=[
