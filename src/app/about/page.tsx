@@ -15,10 +15,10 @@ const benefits = [
 ];
 
 const team = [
-  { name: "Mohd Jameel", role: "Co-Founder & Executive Director", image: "/mohd-jameel.webp", position: "center top" },
-  { name: "Deepak Gaikwad", role: "Head of Business Development & Marketing", image: "/deepak.png", position: "center top" },
-  { name: "Sumit Jogdand", role: "Head of IT & Digital Communications", image: "/sumit.png", position: "center top" },
-  { name: "Deepak Yadav", role: "Educator", image: "/deepak-yadav.jpeg", position: "center top" },
+  { name: "Mohd Jameel", role: "Co-Founder & Executive Director", image: "/founder.png?v=2", position: "center top" },
+  { name: "Deepak Gaikwad", role: "Head of Business Development & Marketing", image: "/deepak.png?v=2", position: "center top" },
+  { name: "Sumit Jogdand", role: "Head of IT & Digital Communications", image: "/sumit.png?v=2", position: "center top" },
+  { name: "Deepak Yadav", role: "Educator", image: "/deepak-yadav.jpeg?v=2", position: "center top" },
 ];
 
 export default function AboutPage() {
@@ -48,7 +48,7 @@ export default function AboutPage() {
 
     <section className="about-screen-team" data-center-burst aria-labelledby="leadership-team-title">
       <h2 id="leadership-team-title">Meet The Leadership Team</h2><span className="about-screen-team-rule"/>
-      <div className="about-screen-team-grid">{team.map((member) => <article key={member.name}><div className={`about-screen-team-photo${member.image ? " has-image" : ""}`}>{member.image ? <Image src={member.image} alt={member.name} fill sizes="(max-width: 760px) 100vw, 260px" style={{objectPosition:member.position}}/> : <span aria-hidden="true"/>}</div><div><strong>{member.name}</strong><p>{member.role}</p></div></article>)}</div>
+      <div className="about-screen-team-grid">{team.map((member) => <article key={member.name}><div className={`about-screen-team-photo${member.image ? " has-image" : ""}`}>{member.image ? <Image src={member.image} alt={member.name} fill sizes="(max-width: 760px) 100vw, (max-width: 1000px) 45vw, 24vw" style={{objectPosition:member.position}}/> : <span aria-hidden="true"/>}</div><div><strong>{member.name}</strong><p>{member.role}</p></div></article>)}</div>
       <p className="about-screen-values">EXPERTISE <i/> TRANSPARENCY <i/> PARTNERSHIP <i/> SUCCESS</p>
     </section>
   </main>;
