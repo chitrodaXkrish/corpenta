@@ -40,7 +40,7 @@ export default function AboutPage() {
         <strong className="about-screen-mission-tagline">Educate globally. Empower financially.</strong>
       </div>
 
-      <div className="about-screen-founder"><Image src="/founder.png" alt="Avanish Yadav, Founder and Managing Director" fill priority sizes="(max-width: 760px) 75vw, 390px"/></div>
+      <div className="about-screen-founder"><Image src="/founder.png?v=3" alt="Avanish Yadav, Founder and Managing Director" fill priority sizes="(max-width: 760px) 75vw, 390px"/></div>
       <div className="about-screen-nameplate"><span><strong>Avanish Yadav</strong><small>Founder &amp; Managing Director</small><small className="about-screen-person-description">Providing strategic vision and leadership, driving Corpenta Global’s mission to transform financial education.</small></span></div>
 
       <div className="about-screen-benefits">{benefits.map(({icon: Icon,title,copy}) => <article key={title}><span><Icon size={20}/></span><div><strong>{title}</strong><small>{copy}</small></div></article>)}</div>
