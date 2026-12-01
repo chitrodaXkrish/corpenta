@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {ArrowRight,ArrowUpRight,Check,LockKeyhole} from "lucide-react";
@@ -19,6 +20,16 @@ type CourseRecord={
   currency:string;
   duration_label:string|null;
   is_published:boolean;
+};
+
+const courseHeroImages:Record<string,string>={
+  "money-code":"/courses/money-code.jpg",
+  "money-mindset":"/courses/money-mindset.jpg",
+  "capital-shield":"/courses/capital-shield.jpg",
+  "corpenta-wealth-architect":"/courses/wealth-architect.jpg",
+  "nism-certify":"/courses/nism-certify.jpg",
+  "corpenta-funded":"/courses/corpenta-funded.jpg",
+  "crypto-code":"/courses/crypto-code.jpg",
 };
 
 export async function generateMetadata({params}:{params:Promise<{courseId:string}>}):Promise<Metadata>{
@@ -116,7 +127,7 @@ export default async function CourseDetail({params}:{params:Promise<{courseId:st
     {isAdmin&&!course.is_published&&<div className="course-draft-notice"><strong>Draft preview</strong><span>Only administrators can see this course until you publish it in the course editor.</span></div>}
     <section className="course-hero" aria-labelledby="course-title">
       <div className="course-hero-copy"><div className="course-hero-eyebrow"><span>CORPENTA GLOBAL</span><i>/</i><span>ACADEMY</span><i>/</i><span>{course.duration_label||"COURSE"}</span></div><h1 id="course-title">{course.title}</h1><p className="course-hero-tagline">{courseTagline||course.short_description}</p><p className="course-hero-description">{courseSummary}</p><div className="course-hero-meta"><div><span>DURATION</span><strong>{course.duration_label||"Course program"}</strong></div>{course.price!==null&&<div><span>ONE-TIME FEE</span><strong>{course.currency} {new Intl.NumberFormat("en-IN").format(Number(course.price))}</strong></div>}</div><Link href="#course-enrollment" className="course-hero-cta">Enroll now{course.price!==null&&<span> · {course.currency} {new Intl.NumberFormat("en-IN").format(Number(course.price))}</span>}<ArrowUpRight size={17}/></Link></div>
-      <div className={`course-hero-art${isMoneyCode?" is-money-code":""}`} aria-hidden="true"><div className="course-art-grain"/><div className="course-art-ring course-art-ring-one"/><div className="course-art-ring course-art-ring-two"/><div className="course-art-core"><span>CG</span></div><div className="course-art-rule course-art-rule-top"/><div className="course-art-rule course-art-rule-bottom"/><span className="course-art-kicker">LEARNING FRAMEWORK <b>— 0{Math.max(1,learningCards.length)}</b></span><span className="course-art-word course-art-word-one">UNDERSTAND</span><span className="course-art-word course-art-word-two">APPLY</span><span className="course-art-word course-art-word-three">BUILD</span><span className="course-art-foot">{course.slug?.replaceAll("-"," ").toUpperCase()} <i>·</i> {course.duration_label?.toUpperCase()||"ACADEMY"}</span></div>
+      <div className="course-hero-art"><Image src={courseHeroImages[course.slug]||"/courses/wealth-architect.jpg"} alt={`${course.title} course`} fill priority sizes="(max-width: 640px) 100vw, (max-width: 900px) 46vw, 48vw" className="course-hero-image" /></div>
     </section>
     <section className="course-learning-section" aria-labelledby="what-you-learn"><div className="course-section-heading"><span className="eyebrow">THE LEARNING FRAMEWORK</span><h2 id="what-you-learn">What you’ll learn<span>.</span></h2><p>Clear concepts, practical context and a stronger foundation for your next financial decisions.</p></div><div className={`course-learning-grid${learningCards.length===3?" has-three":""}`}>{learningCards.map((item,index)=><article className="course-learning-card" key={`${index}-${item.title}`}><span className="course-card-index">0{index+1}</span><div><h3>{item.title}</h3>{item.body&&<p>{item.body}</p>}</div><span className="course-card-mark"><Check size={16}/></span></article>)}</div></section>
     <section className="course-journey-section" aria-labelledby="learning-journey"><div className="course-section-heading course-journey-heading"><span className="eyebrow">A CLEAR PATH THROUGH THE COURSE</span><h2 id="learning-journey">Your learning journey<span>.</span></h2><p>{course.duration_label?`A structured ${course.duration_label.toLowerCase()} program, shaped by the published course outcomes.`:"A structured program shaped by the published course outcomes."}</p></div>{isMoneyCode?<div className="course-journey-grid">{moneyCodeJourney.map((week,index)=><article className="course-journey-week" key={week.week}><span className="course-journey-week-label">{week.week}</span><h3>{week.title}</h3><ul>{week.topics.map(topic=><li key={topic}>{topic}</li>)}</ul><span className="course-journey-marker">0{index+1}</span></article>)}</div>:<ol className="course-outcome-journey">{learningCards.map((item,index)=><li key={item.title}><span>0{index+1}</span><p>{item.title}</p></li>)}</ol>}</section>
