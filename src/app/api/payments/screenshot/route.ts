@@ -54,7 +54,16 @@ export async function POST(req:Request){
   try{
     const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload),cache:"no-store",signal:AbortSignal.timeout(45000)});
     driveResult=await response.json();
-    if(!response.ok||!driveResult.success||!driveResult.fileId)return NextResponse.json({error:"Google Drive could not save the screenshot. Please try again."},{status:502});
+    if(!response.ok||!driveResult.success||!driveResult.fileId){
+      const scriptError=String(driveResult.error||"");
+      if(/YOUR_GOOGLE_DRIVE_FOLDER_ID|invalid file or folder id/i.test(scriptError)){
+        return NextResponse.json({error:"Google Drive is not connected: set DRIVE_FOLDER_ID to the real folder ID in the Apps Script project used by this deployment, then deploy a new web app version."},{status:502});
+      }
+      if(/unauthorized|not configured/i.test(scriptError)){
+        return NextResponse.json({error:"Google Drive upload configuration is incomplete. Check that the deployed Apps Script and website use the same secret, folder setting, and latest deployment."},{status:502});
+      }
+      return NextResponse.json({error:"Google Drive rejected the screenshot. Check that the Apps Script owner can access the target folder and that the latest script version is deployed."},{status:502});
+    }
   }catch{return NextResponse.json({error:"Screenshot upload could not reach Google Drive. Please try again."},{status:502})}
   const audit={...prior,drive_file_id:driveResult.fileId,screenshot_uploaded_at:payload.uploadTimestamp,screenshot_mime_type:mime};
   const {error:updateError}=await admin.from("payments").update({audit}).eq("id",payment.id).eq("status","pending");
