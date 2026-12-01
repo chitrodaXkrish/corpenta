@@ -2501,3 +2501,32 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 /* Keep the full-screen menu titles more compact and easier to scan. */
 .site-menu-primary>a>span:nth-child(2){font-weight:500;font-size:clamp(10px,1.2vw,16px);letter-spacing:0}
 @media(max-width:640px){.site-menu-primary>a>span:nth-child(2){font-weight:500;font-size:10px;letter-spacing:0}}
+
+/* Course enrollment form and manual UPI payment step. */
+.enrollment-step{width:min(100%,430px);padding:22px;border:1px solid rgba(25,25,35,.12);border-radius:16px;background:#fff;box-shadow:0 12px 36px rgba(25,25,35,.07)}
+.enrollment-step h2{margin:0 0 8px;color:#191923;font:650 22px/1.2 var(--display)}
+.enrollment-step>p{margin:0 0 16px;color:#595863;font-size:14px;line-height:1.65}
+.enrollment-form{display:grid;gap:9px;padding:0;box-shadow:none}
+.enrollment-form label{margin:4px 0 0;color:#292832;font-size:14px;font-weight:650}
+.enrollment-form input:not([type=file]){width:100%;min-height:44px;padding:11px 12px;border:1px solid #cfced4;border-radius:8px;background:#fff;color:#191923;font:15px var(--sans)}
+.enrollment-form small{color:#666570;font-size:12px;line-height:1.5}
+.enrollment-form .button{width:100%;margin-top:9px;border:0;cursor:pointer}
+.enrollment-alternative{padding:8px 0;border:0;background:none;color:#5c4d43;text-align:left;text-decoration:underline;cursor:pointer}
+.enrollment-step .upi-payment-qr{display:block;width:min(100%,300px);height:auto;margin:12px auto 18px;border:1px solid #e5e3e0;border-radius:10px;background:#fff;object-fit:contain}
+.upi-payment-notice{margin:14px 0;padding:13px 15px;border-left:3px solid #bd641e;border-radius:0 8px 8px 0;background:#fff5e9;color:#4c3829}
+.upi-payment-notice strong{font-size:14px}
+.upi-payment-notice p{margin:5px 0 0;font-size:13px;line-height:1.6}
+.screenshot-upload{display:flex!important;align-items:center;gap:9px;min-height:48px;padding:11px 13px;border:1px dashed #9b7860;border-radius:8px;background:#fffaf5;color:#4e392a!important;cursor:pointer}
+.screenshot-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.screenshot-file-input:focus-visible+.enrollment-form small{outline:2px solid #c9681e}
+.upi-submission-confirmation{max-width:420px;padding:18px;border:1px solid #b7d5bd;border-radius:12px;background:#f3fbf4;color:#254b2c}
+.upi-submission-confirmation strong{font-size:17px}
+.upi-submission-confirmation p{margin:8px 0 0;font-size:14px;line-height:1.65}
+@media(max-width:600px){.enrollment-step{padding:18px}.enrollment-step .upi-payment-qr{width:min(100%,260px)}}
+.admin-payment-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.admin-payment-row>div{display:grid;gap:5px}
+.admin-payment-row small{color:#777681;font-size:12px}
+.admin-payment-row a{color:#9b501c;font-size:13px;text-decoration:underline}
+.admin-upi-confirm{display:grid;gap:5px;justify-items:start}
+.admin-upi-confirm .button{padding:10px 14px;font-size:13px}
+.admin-upi-confirm small{max-width:240px;color:#666570;line-height:1.45}

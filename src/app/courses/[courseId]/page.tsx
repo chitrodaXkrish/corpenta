@@ -70,7 +70,9 @@ export default async function CourseDetail({params}:{params:Promise<{courseId:st
     duration_label:fallback!.duration,
     is_published:true,
   };
-  const catalogSynchronized=Boolean(databaseCourse?.is_published);
+  // The checked-in catalog is the academy's confirmed public catalog. It keeps
+  // enrollment available while a newly provisioned Supabase catalog is synced.
+  const catalogEnrollmentAvailable=Boolean(databaseCourse?.is_published||fallback);
   const {data:activeEnrollment}=db&&user&&databaseCourse?await db.from("enrollments").select("id").eq("student_id",user.id).eq("course_id",course.id).eq("status","active").maybeSingle():{data:null};
   const descriptionLines=(course.full_description??"").split("\n").map(line=>line.trim()).filter(Boolean);
   const courseTagline=descriptionLines[0]&&!descriptionLines[0].startsWith("•")?descriptionLines[0]:null;
@@ -82,13 +84,13 @@ export default async function CourseDetail({params}:{params:Promise<{courseId:st
     {courseSchema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdScript(courseSchema)}}/>}
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdScript(breadcrumbSchema)}}/>
     <nav className="seo-breadcrumbs" aria-label="Breadcrumb"><ol><li><Link href="/">Home</Link></li><li><Link href="/courses">Courses</Link></li><li aria-current="page">{course.title}</li></ol></nav>
-    <div className="page-heading"><span className="eyebrow">CORPENTA GLOBAL · ACADEMY{course.duration_label?` · ${course.duration_label.toUpperCase()}`:""}</span><div className="course-detail-title-row"><h1>{course.title}</h1><button type="button" className="course-detail-enroll-cta">Enroll Now <ArrowUpRight size={18}/></button></div><p>{course.short_description}</p></div>
+    <div className="page-heading"><span className="eyebrow">CORPENTA GLOBAL · ACADEMY{course.duration_label?` · ${course.duration_label.toUpperCase()}`:""}</span><div className="course-detail-title-row"><h1>{course.title}</h1><Link href="#course-enrollment" className="course-detail-enroll-cta">Enroll Now <ArrowUpRight size={18}/></Link></div><p>{course.short_description}</p></div>
     {isAdmin&&!course.is_published&&<div className="course-draft-notice"><strong>Draft preview</strong><span>Only administrators can see this course until you publish it in the course editor.</span></div>}
     {course.full_description&&<section className="course-detail-copy"><h2>What you’ll learn</h2>{courseTagline&&<p className="course-tagline">{courseTagline}</p>}{courseOutcomes.length?<ul>{courseOutcomes.map(outcome=><li key={outcome}>{outcome}</li>)}</ul>:!courseTagline&&<p>{course.full_description}</p>}</section>}
     {(course.slug==="nism-certify"||course.slug==="corpenta-funded")&&<aside className="notice-box course-claims-note">{course.slug==="nism-certify"?<p>The exam module and certification requirements are pending confirmation. Course completion does not itself confer NISM certification.</p>:<p>Funding is not guaranteed. Eligibility, evaluation criteria, provider terms, fees and funding conditions are pending confirmation.</p>}</aside>}
-    <div className="locked-panel">
+    <div className="locked-panel" id="course-enrollment">
       <div><strong><LockKeyhole size={16} style={{verticalAlign:"middle",marginRight:8}}/>{course.price===null?"Enrollment details are being prepared":`${course.currency} ${new Intl.NumberFormat("en-IN").format(Number(course.price))}`}</strong><p>{course.duration_label?`Duration: ${course.duration_label}. `:""}Course access is enabled after confirmed payment and active enrollment.</p></div>
-      {activeEnrollment?<Link className="button button-dark" href="/student/my-courses">Go to my courses</Link>:catalogSynchronized&&course.price!==null?<CourseEnrollButton courseId={course.id}/>:<div className="course-enroll-unavailable"><strong>Enrollment is not open yet</strong><p>The course details are available; enrollment will open after the academy catalog is synchronized.</p><Link className="underlined-link" href="/contact">Contact the academy <LockKeyhole size={14}/></Link></div>}
+      {activeEnrollment?<Link className="button button-dark" href="/student/my-courses">Go to my courses</Link>:catalogEnrollmentAvailable&&course.price!==null?<CourseEnrollButton courseId={course.id} initialCustomer={{name:typeof user?.user_metadata?.full_name==="string"?user.user_metadata.full_name:"",email:user?.email||"",phone:typeof user?.user_metadata?.phone==="string"?user.user_metadata.phone:""}}/>:<div className="course-enroll-unavailable"><strong>{course.price===null?"Enrollment is temporarily unavailable":"Enrollment details are being prepared"}</strong><p>{course.price===null?"Contact our academy team for current availability and enrollment assistance.":"We’re preparing enrollment for this course. Please check back shortly or contact the academy."}</p><Link className="underlined-link" href="/contact">Contact the academy <LockKeyhole size={14}/></Link></div>}
     </div>
   </main>;
 }
