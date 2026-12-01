@@ -15,7 +15,7 @@ const benefits = [
 ];
 
 const team = [
-  { name: "Mohd Jameel", role: "Co-Founder & Executive Director", image: "/founder.png?v=2", position: "center top" },
+  { name: "Mohd Jameel", role: "Co-Founder & Executive Director", image: "/mohd-jameel.webp", position: "center top" },
   { name: "Deepak Gaikwad", role: "Head of Business Development & Marketing", image: "/deepak.png?v=2", position: "center top" },
   { name: "Sumit Jogdand", role: "Head of IT & Digital Communications", image: "/sumit.png?v=2", position: "center top" },
   { name: "Deepak Yadav", role: "Educator", image: "/deepak-yadav.jpeg?v=2", position: "center top" },
