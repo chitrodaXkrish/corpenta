@@ -41,9 +41,9 @@ export async function POST(req:Request){
   const {data:payment,error}=await admin.from("payments").insert({student_id:user.id,course_id:course.id,provider:"razorpay",provider_order_id:order.id,amount:course.price,currency:course.currency,status:"pending",audit:parsed.name?{customer_name:parsed.name,customer_email:parsed.email,customer_phone:parsed.phone}:{}}).select("id").single();
   if(error)return NextResponse.json({error:"Unable to record checkout."},{status:503});
   if(payment&&parsed.name&&parsed.email&&parsed.phone){
-    const {error:profileError}=await admin.from("profiles").update({full_name:parsed.name,phone:parsed.phone,email:parsed.email}).eq("id",user.id);
+    await admin.from("profiles").update({full_name:parsed.name,phone:parsed.phone}).eq("id",user.id);
     const {error:enrollmentError}=await admin.from("enrollments").upsert({student_id:user.id,course_id:course.id,payment_id:payment.id,status:"pending",activated_at:null},{onConflict:"student_id,course_id"});
-    if(profileError||enrollmentError)return NextResponse.json({error:"Checkout was created, but enrollment details could not be saved."},{status:503});
+    if(enrollmentError)return NextResponse.json({error:"Checkout was created, but enrollment could not be saved."},{status:503});
   }
   return NextResponse.json({orderId:order.id,amount:order.amount,currency:order.currency,keyId:process.env.RAZORPAY_KEY_ID,courseName:course.title});
 }

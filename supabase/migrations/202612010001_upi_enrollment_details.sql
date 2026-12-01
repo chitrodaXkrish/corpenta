@@ -1,7 +1,5 @@
-alter table public.profiles add column if not exists email text;
-
--- Keep enrollment contact information with the student's Supabase profile.
--- Payment audit stores the Drive file reference and upload state only, never image bytes.
+-- Enrollment contact details are saved in the existing payments.audit JSONB field.
+-- Screenshot image bytes are sent to Drive and never stored in Supabase.
 
 create or replace function public.confirm_manual_upi_payment(p_payment_id uuid)
 returns boolean language plpgsql security definer set search_path=public as $$

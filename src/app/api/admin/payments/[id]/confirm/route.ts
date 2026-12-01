@@ -23,12 +23,13 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   const {data:confirmed,error}=await admin.rpc("confirm_manual_upi_payment",{p_payment_id:payment.id});
   if(error)return NextResponse.json({error:"Unable to confirm this payment."},{status:503});
   if(!confirmed)return NextResponse.json({error:"This payment was already confirmed."},{status:409});
-  const [{data:profile},{data:course},{data:admins}]=await Promise.all([
-    admin.from("profiles").select("full_name,email").eq("id",payment.student_id).maybeSingle(),
+  const [{data:profile},{data:course},{data:student},{data:admins}]=await Promise.all([
+    admin.from("profiles").select("full_name").eq("id",payment.student_id).maybeSingle(),
     admin.from("courses").select("title").eq("id",payment.course_id).maybeSingle(),
+    admin.auth.admin.getUserById(payment.student_id),
     admin.from("user_roles").select("user_id").eq("role","admin"),
   ]);
   const recipients=await Promise.all((admins??[]).map(async({user_id})=>{const {data}=await admin.auth.admin.getUserById(user_id);return data.user?.email??null}));
-  const notifications=await sendEnrollmentConfirmations({studentEmail:profile?.email||"",studentName:profile?.full_name||"Student",courseName:course?.title||"Course",amount:Number(payment.amount),currency:payment.currency,orderId:payment.provider_order_id||payment.id,verified:true},recipients.filter((email):email is string=>Boolean(email)));
+  const notifications=await sendEnrollmentConfirmations({studentEmail:student.user?.email||"",studentName:profile?.full_name||"Student",courseName:course?.title||"Course",amount:Number(payment.amount),currency:payment.currency,orderId:payment.provider_order_id||payment.id,verified:true},recipients.filter((email):email is string=>Boolean(email)));
   return NextResponse.json({ok:true,notificationsSent:notifications.student&&notifications.admins,notifications});
 }

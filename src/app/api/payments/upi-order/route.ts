@@ -33,8 +33,6 @@ export async function POST(req:Request){
   if(!course||course.price===null)return NextResponse.json({error:"Enrollment pricing is being prepared. Please contact the academy."},{status:409});
   const {data:existing}=await admin.from("enrollments").select("id,status,payment_id").eq("student_id",user.id).eq("course_id",course.id).maybeSingle();
   if(existing?.status==="active")return NextResponse.json({error:"You are already enrolled in this course."},{status:409});
-  const {error:profileError}=await admin.from("profiles").update({full_name:values.name,phone:values.phone,email:values.email}).eq("id",user.id);
-  if(profileError)return NextResponse.json({error:"Unable to save enrollment details."},{status:503});
   if(existing?.payment_id){
     const {data:pending}=await admin.from("payments").select("provider,provider_order_id,status,audit").eq("id",existing.payment_id).maybeSingle();
     if(pending?.provider==="upi_manual"&&pending.status==="pending"){
@@ -45,6 +43,9 @@ export async function POST(req:Request){
   const orderId=crypto.randomUUID();
   const {data:payment,error:paymentError}=await admin.from("payments").insert({student_id:user.id,course_id:course.id,provider:"upi_manual",provider_order_id:orderId,amount:course.price,currency:course.currency,status:"pending",audit:{customer_name:values.name,customer_email:values.email,customer_phone:values.phone}}).select("id").single();
   if(paymentError||!payment)return NextResponse.json({error:"Unable to create your enrollment."},{status:503});
+  // Profile fields are a convenience; the complete submitted enrollment data
+  // is saved atomically with the payment record above, including the email.
+  await admin.from("profiles").update({full_name:values.name,phone:values.phone}).eq("id",user.id);
   const enrollment=await admin.from("enrollments").upsert({student_id:user.id,course_id:course.id,payment_id:payment.id,status:"pending",activated_at:null},{onConflict:"student_id,course_id"});
   if(enrollment.error){await admin.from("payments").delete().eq("id",payment.id);return NextResponse.json({error:"Unable to save your enrollment."},{status:503})}
   return NextResponse.json({orderId,courseName:course.title,amount:Number(course.price),currency:course.currency},{status:201});

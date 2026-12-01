@@ -22,7 +22,7 @@ Set these server environment variables in local `.env.local` and the production 
 
 Supabase must also have `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` configured. The screenshot upload uses authenticated enrollment and the existing service-role client.
 
-Apply the migration `supabase/migrations/202612010001_upi_enrollment_details.sql` to add the enrollment contact email to `profiles`. The app uses the administrator accounts with the `admin` role in `user_roles` as the email recipients; ensure those accounts have valid email addresses and the role is assigned.
+Apply the migration `supabase/migrations/202612010001_upi_enrollment_details.sql` to enable the admin-only manual payment confirmation procedure. Enrollment name, email and phone are stored with the existing Supabase payment record; student email delivery uses the authenticated Supabase account. The app uses administrator accounts with the `admin` role in `user_roles` as recipients; ensure those accounts have valid email addresses and the role is assigned.
 
 The public UPI QR image is `public/QR.jpeg`. Replace it with the correct payment QR when needed while keeping that path.
 

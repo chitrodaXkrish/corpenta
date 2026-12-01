@@ -2316,6 +2316,29 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .course-enroll-unavailable{display:grid;gap:6px;max-width:350px}
 .course-enroll-unavailable strong{font-size:15px}
 .course-enroll-unavailable p{margin:0;font-size:14px;line-height:1.5}
+.course-purchase-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);align-items:center;gap:clamp(28px,6vw,88px);margin:clamp(36px,5vw,64px) 0 18px;padding:clamp(25px,4vw,54px);border:1px solid #e8ded3;border-radius:18px;background:linear-gradient(125deg,rgba(255,255,255,.98),rgba(255,249,241,.97));box-shadow:0 22px 60px rgba(75,48,28,.07);scroll-margin-top:120px}
+.course-purchase-summary{max-width:570px}
+.course-purchase-summary>.eyebrow{color:#aa5a22;font-size:12px;letter-spacing:.18em}
+.course-purchase-summary h2{max-width:540px;margin:16px 0 12px;color:#2b2520;font:500 clamp(30px,4vw,48px)/1.08 var(--display);letter-spacing:-.055em}
+.course-purchase-tagline{max-width:500px;margin:0;color:#685d54;font-size:17px;line-height:1.65}
+.course-purchase-price{display:grid;gap:3px;margin:24px 0 19px;padding-top:19px;border-top:1px solid #eadfd4}
+.course-purchase-price span{color:#75675b;font-size:13px}
+.course-purchase-price strong{color:#243d2d;font:650 clamp(27px,3vw,36px)/1.1 var(--display);letter-spacing:-.04em}
+.course-purchase-summary ul{display:grid;gap:11px;margin:20px 0;padding:0;list-style:none}
+.course-purchase-summary li{position:relative;padding-left:24px;color:#51483f;font-size:14px;line-height:1.55}
+.course-purchase-summary li::before{position:absolute;left:1px;top:0;color:#bd641e;content:"✓";font-weight:700}
+.course-purchase-footnote{max-width:470px;margin:20px 0 0;padding-top:15px;border-top:1px solid #eadfd4;color:#786c62;font-size:12px;line-height:1.6}
+.course-purchase-action{width:100%;min-width:0}
+.course-purchase-action .course-enroll-control{width:100%;max-width:none}
+.course-purchase-action .enrollment-step{width:100%;max-width:none;padding:26px;border-color:#eadfd4;border-radius:14px;box-shadow:0 14px 38px rgba(49,37,27,.08)}
+.course-purchase-action .enrollment-form{max-width:none}
+.course-enrolled-state{padding:28px;border:1px solid #d8e4d6;border-radius:14px;background:#f7faf5}
+.course-enrolled-state .eyebrow{color:#59745e;font-size:12px;letter-spacing:.14em}
+.course-enrolled-state h2{margin:15px 0 8px;color:#243d2d;font:600 30px var(--display);letter-spacing:-.04em}
+.course-enrolled-state p{color:#647267;font-size:14px;line-height:1.6}
+.course-detail-enroll-cta{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.course-detail-enroll-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(201,104,30,.24)}
+.course-detail-enroll-cta:focus-visible{outline:3px solid rgba(201,104,30,.4);outline-offset:3px}
 .course-claims-note{margin-block:24px}
 .course-claims-note p{margin:7px 0 0;line-height:1.65}
 
@@ -2523,6 +2546,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .upi-submission-confirmation strong{font-size:17px}
 .upi-submission-confirmation p{margin:8px 0 0;font-size:14px;line-height:1.65}
 @media(max-width:600px){.enrollment-step{padding:18px}.enrollment-step .upi-payment-qr{width:min(100%,260px)}}
+@media(max-width:800px){.course-purchase-panel{grid-template-columns:1fr;gap:28px;margin-top:34px;padding:24px}.course-purchase-summary h2{font-size:clamp(30px,8vw,42px)}.course-purchase-price{margin:18px 0 14px}.course-purchase-action .enrollment-step{padding:21px}}
 .admin-payment-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .admin-payment-row>div{display:grid;gap:5px}
 .admin-payment-row small{color:#777681;font-size:12px}

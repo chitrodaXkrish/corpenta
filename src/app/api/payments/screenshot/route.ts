@@ -41,11 +41,15 @@ export async function POST(req:Request){
   const prior=payment.audit as Record<string,unknown>;
   if(typeof prior.drive_file_id==="string")return NextResponse.json({error:"A screenshot has already been submitted for this enrollment."},{status:409});
   const [{data:profile},{data:course}]=await Promise.all([
-    admin.from("profiles").select("full_name,phone,email").eq("id",user.id).maybeSingle(),
+    admin.from("profiles").select("full_name,phone").eq("id",user.id).maybeSingle(),
     admin.from("courses").select("title").eq("id",payment.course_id).maybeSingle(),
   ]);
-  if(!profile||!course)return NextResponse.json({error:"Enrollment details could not be loaded."},{status:503});
-  const payload={secret,orderId,fileName:file.name.slice(0,150),mimeType:mime,base64:buffer.toString("base64"),customerName:profile.full_name||"Student",customerPhone:profile.phone||"Not provided",paymentAmount:Number(payment.amount),uploadTimestamp:new Date().toISOString()};
+  if(!course)return NextResponse.json({error:"Enrollment details could not be loaded."},{status:503});
+  const customerName=String(prior.customer_name||profile?.full_name||"Student");
+  const customerPhone=String(prior.customer_phone||profile?.phone||"Not provided");
+  const customerEmail=String(prior.customer_email||user.email||"");
+  if(!customerEmail)return NextResponse.json({error:"The account email is missing. Please contact support."},{status:409});
+  const payload={secret,orderId,fileName:file.name.slice(0,150),mimeType:mime,base64:buffer.toString("base64"),customerName,customerPhone,paymentAmount:Number(payment.amount),uploadTimestamp:new Date().toISOString()};
   let driveResult:{success?:boolean;fileId?:string;error?:string};
   try{
     const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload),cache:"no-store",signal:AbortSignal.timeout(45000)});
@@ -57,6 +61,6 @@ export async function POST(req:Request){
   if(updateError)return NextResponse.json({error:"The screenshot was uploaded, but enrollment could not be updated. Contact support with your enrollment reference."},{status:503});
   const {data:admins}=await admin.from("user_roles").select("user_id").eq("role","admin");
   const adminEmails=await Promise.all((admins??[]).map(async({user_id})=>{const {data}=await admin.auth.admin.getUserById(user_id);return data.user?.email??null}));
-  const notification=await sendEnrollmentConfirmations({studentEmail:profile.email||user.email||"",studentName:profile.full_name||"Student",courseName:course.title,amount:Number(payment.amount),currency:payment.currency,orderId},adminEmails.filter((email):email is string=>Boolean(email)));
+  const notification=await sendEnrollmentConfirmations({studentEmail:customerEmail,studentName:customerName,courseName:course.title,amount:Number(payment.amount),currency:payment.currency,orderId},adminEmails.filter((email):email is string=>Boolean(email)));
   return NextResponse.json({ok:true,paymentStatus:"pending_verification",notificationsSent:notification.student&&notification.admins,notificationStatus:notification});
 }
