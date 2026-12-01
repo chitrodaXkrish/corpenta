@@ -15,10 +15,10 @@ const benefits = [
 ];
 
 const team = [
-  { name: "Mohd Jameel", role: "Co-Founder & Executive Director", image: "/mohd-jameel.webp", position: "center top" },
-  { name: "Deepak Gaikwad", role: "Head of Business Development & Marketing", image: "/deepak.png?v=2", position: "center top" },
-  { name: "Sumit Jogdand", role: "Head of IT & Digital Communications", image: "/sumit.png?v=2", position: "center top" },
-  { name: "Deepak Yadav", role: "Educator", image: "/deepak-yadav.jpeg?v=2", position: "center top" },
+  { name: "Mohd Jameel", role: "Co-Founder & Executive Director", description: "Strengthening organizational strategy, business leadership and long-term institutional growth.", image: "/mohd-jameel.webp", position: "center top" },
+  { name: "Deepak Gaikwad", role: "Head of Business Development & Marketing", description: "Driving strategic partnerships, business expansion and brand positioning.", image: "/deepak.png?v=2", position: "center top" },
+  { name: "Sumit Jogdand", role: "Head of IT & Digital Communications", description: "Leading digital transformation, technology infrastructure and strategic brand communication.", image: "/sumit.png?v=2", position: "center top" },
+  { name: "Deepak Yadav", role: "Educator", description: "Delivering structured financial education with a focus on practical market knowledge and conceptual clarity.", image: "/deepak-yadav.jpeg?v=2", position: "center top" },
 ];
 
 export default function AboutPage() {
@@ -41,14 +41,14 @@ export default function AboutPage() {
       </div>
 
       <div className="about-screen-founder"><Image src="/founder.png" alt="Avanish Yadav, Founder and Managing Director" fill priority sizes="(max-width: 760px) 75vw, 390px"/></div>
-      <div className="about-screen-nameplate"><span><strong>Avanish Yadav</strong><small>Founder &amp; Managing Director</small></span></div>
+      <div className="about-screen-nameplate"><span><strong>Avanish Yadav</strong><small>Founder &amp; Managing Director</small><small className="about-screen-person-description">Providing strategic vision and leadership, driving Corpenta Global’s mission to transform financial education.</small></span></div>
 
       <div className="about-screen-benefits">{benefits.map(({icon: Icon,title,copy}) => <article key={title}><span><Icon size={20}/></span><div><strong>{title}</strong><small>{copy}</small></div></article>)}</div>
     </section>
 
     <section className="about-screen-team" data-center-burst aria-labelledby="leadership-team-title">
       <h2 id="leadership-team-title">Meet The Leadership Team</h2><span className="about-screen-team-rule"/>
-      <div className="about-screen-team-grid">{team.map((member) => <article key={member.name}><div className={`about-screen-team-photo${member.image ? " has-image" : ""}`}>{member.image ? <Image src={member.image} alt={member.name} fill sizes="(max-width: 760px) 100vw, (max-width: 1000px) 45vw, 24vw" style={{objectPosition:member.position}}/> : <span aria-hidden="true"/>}</div><div><strong>{member.name}</strong><p>{member.role}</p></div></article>)}</div>
+      <div className="about-screen-team-grid">{team.map((member) => <article key={member.name}><div className={`about-screen-team-photo${member.image ? " has-image" : ""}`}>{member.image ? <Image src={member.image} alt={member.name} fill sizes="(max-width: 760px) 100vw, (max-width: 1000px) 45vw, 24vw" style={{objectPosition:member.position}}/> : <span aria-hidden="true"/>}</div><div><strong>{member.name}</strong><p className="about-screen-person-role">{member.role}</p><p className="about-screen-person-description">{member.description}</p></div></article>)}</div>
       <p className="about-screen-values">EXPERTISE <i/> TRANSPARENCY <i/> PARTNERSHIP <i/> SUCCESS</p>
     </section>
   </main>;
