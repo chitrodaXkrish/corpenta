@@ -18,6 +18,7 @@ const team = [
   { name: "Mohd Jameel", role: "Co-Founder & Executive Director", image: "/mohd-jameel.webp", position: "center top" },
   { name: "Deepak Gaikwad", role: "Head of Business Development & Marketing", image: "/deepak.png", position: "center top" },
   { name: "Sumit Jogdand", role: "Head of IT & Digital Communications", image: "/sumit.png", position: "center top" },
+  { name: "Deepak Yadav", role: "Educator", image: "/deepak-yadav.jpeg", position: "center top" },
 ];
 
 export default function AboutPage() {
