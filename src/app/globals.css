@@ -2023,7 +2023,6 @@ html{scroll-behavior:auto}
 /* Use the supplied market artwork as the shared site backdrop. */
 html,body{background:#f7f7f2}
 body{position:relative;isolation:isolate;background:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/background.png") center center/cover no-repeat}
 .homepage-main .intro-section,.homepage-main .courses-section{background:transparent}
 .homepage-main .intro-section::before,.homepage-main .courses-section::before{content:none;background:none}
 
