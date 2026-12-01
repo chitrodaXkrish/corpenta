@@ -29,9 +29,7 @@ const studentLinks=[
 ];
 const legalLinks=[
   {label:"Terms & Conditions",href:"/legal/terms"},
-  {label:"Refund policy",href:"/legal/refunds"},
-  {label:"Privacy policy",href:"/legal/privacy"},
-  {label:"Risk disclosure",href:"/legal/risk"},
+  {label:"Refund & Cancellation Policy",href:"/legal/refunds"},
 ];
 
 export function HeroMenu(){
@@ -55,10 +53,10 @@ export function HeroMenu(){
     <div id="site-navigation-overlay" className={`site-menu-overlay${open?" is-open":""}`} aria-hidden={!open} onClick={(event)=>{if(event.target===event.currentTarget)setOpen(false)}}>
       <div className="site-menu-panel" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden={!open} onClick={(event)=>event.stopPropagation()}>
         <div className="site-menu-top"><Link className="site-menu-wordmark" href="/" onClick={()=>setOpen(false)}>CORPENTA <span>GLOBAL</span></Link><button ref={closeRef} className="site-menu-close" type="button" aria-label="Close navigation menu" onClick={()=>setOpen(false)}><X size={21}/></button></div>
-        <nav className="site-menu-primary" aria-label="Main pages">{primaryLinks.map(item=><Link href={item.href} key={item.href} onClick={()=>setOpen(false)}><item.icon className="site-menu-number" size={19} aria-hidden="true"/><span>{item.label}</span><ArrowUpRight className="site-menu-arrow" size={20}/></Link>)}</nav>
+        <nav className="site-menu-primary" aria-label="Main pages">{primaryLinks.map(item=><Link prefetch href={item.href} key={item.href} onClick={()=>setOpen(false)}><item.icon className="site-menu-number" size={19} aria-hidden="true"/><span>{item.label}</span><ArrowUpRight className="site-menu-arrow" size={20}/></Link>)}</nav>
         <div className="site-menu-secondary">
-          <section><h2>STUDENT SPACE</h2><div className="site-menu-small-links">{studentLinks.map(item=><Link href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
-          <section><h2>INFORMATION</h2><div className="site-menu-small-links">{legalLinks.map(item=><Link href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
+          <section><h2>STUDENT SPACE</h2><div className="site-menu-small-links">{studentLinks.map(item=><Link prefetch href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
+          <section><h2>INFORMATION</h2><div className="site-menu-small-links">{legalLinks.map(item=><Link prefetch href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
         </div>
       </div>
     </div>,document.body):null;
