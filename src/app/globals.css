@@ -2469,6 +2469,16 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @media(max-width:760px){.homepage-main .hero-copy .hero-explore-cta{margin-bottom:38px}}
 @media(max-width:760px){.homepage-main .hero-globe{top:23%}}
 
+/* White, high-contrast reading layout for the published policy pages. */
+.policy-page{width:100%;max-width:none;min-height:65vh;padding:64px max(24px,calc((100vw - 920px)/2)) 100px;background:#fff;color:#191923}
+.policy-page .page-heading{max-width:920px;margin:18px 0 48px}
+.policy-page .page-heading h1{font-size:clamp(42px,7vw,76px);font-weight:800;letter-spacing:-.055em;color:#171720}
+.policy-page .page-heading>p{max-width:none;color:#55545e;font-size:16px}
+.policy-page .legal-copy{max-width:920px}
+.policy-page .legal-copy h2{font-size:22px;line-height:1.35;color:#191923;margin-top:36px}
+.policy-page .legal-copy p{font-size:16px;line-height:1.85;color:#383740;white-space:pre-line;margin-bottom:14px}
+@media(max-width:760px){.policy-page{padding:42px 22px 72px}.policy-page .legal-copy p{font-size:15px;line-height:1.8}}
+
 /* Keep the header menu compact without changing its layout or button sizing. */
 .site-header-terminal .header-nav-links a{font-size:12px}
 
