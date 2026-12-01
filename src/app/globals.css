@@ -2181,6 +2181,9 @@ em,i,blockquote{font-family:var(--display)!important;font-style:normal!important
 .auth-flow-card>.eyebrow,.contact-intro>.eyebrow{color:#9b6338;font-size:14px;letter-spacing:.14em}
 .auth-flow-card h2{margin:12px 0 8px;font:600 29px/1.2 var(--display);letter-spacing:-.04em}
 .auth-flow-card>p{margin:0 0 24px;color:#655c54;font-size:14px;line-height:1.65}
+.auth-signup-prompt{display:grid;gap:12px;margin-top:16px;padding:16px;border:1px solid #e6c19f;border-radius:9px;background:#fff5eb;color:#403126}
+.auth-signup-prompt p{margin:0;color:#51473f;font-size:15px;line-height:1.6}
+.auth-signup-prompt .button{display:inline-flex;width:max-content;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;font-size:15px}
 .form-card.auth-flow-form,.form-card.contact-form{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .form-card label{display:block;margin:17px 0 8px;color:#493b30;font-size:14px;font-weight:600}
 .form-card input,.form-card textarea,.form-card select{width:100%;min-height:52px;padding:13px 15px;border:1px solid #e1d5c9;border-radius:8px;background:#fff;color:#2b2520;font:400 15px/1.4 var(--sans);outline:none;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
