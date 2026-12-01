@@ -6,10 +6,10 @@
 2. Open [script.google.com](https://script.google.com), create a project, and paste `scripts/google-drive-payment-upload.gs` into its editor.
 3. In **Project Settings → Script Properties**, add:
    - `GOOGLE_APPS_SCRIPT_SECRET`: the shared secret supplied for this integration.
-   - `DRIVE_FOLDER_ID`: the ID from the Drive folder URL.
+   - `DRIVE_FOLDER_ID`: optional override for the folder ID configured in the source (`1mnME3gY9fR_rNQnZQ6OOcVGKlTprMWOo`). Set this only if you want a different destination.
 4. Deploy as a **Web app**, executing as your account, with access set to **Anyone**. The endpoint is protected by the shared secret. Copy the deployed `/exec` URL. Re-deploy a new version after script edits.
 
-The app accepts JSON from the website backend only. Do not call it directly from the browser. Each saved file is named `ORDERID_TIMESTAMP_FILENAME` and receives the order/customer/amount/upload timestamp description.
+The shared secret must match the website server environment variable. The source has the supplied payment folder ID as its default. The Apps Script owner must have access to that folder and authorize Drive access on the first run. The app accepts JSON from the website backend only. Do not call it directly from the browser. Each saved file is named `ORDERID_TIMESTAMP_FILENAME` and receives the order/customer/amount/upload timestamp description.
 
 ## 2. Configure the website
 

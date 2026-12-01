@@ -1,13 +1,15 @@
 /**
  * Corpenta Global payment screenshot receiver.
- * Script Properties required: GOOGLE_APPS_SCRIPT_SECRET, DRIVE_FOLDER_ID.
+ * Script Property required: GOOGLE_APPS_SCRIPT_SECRET.
+ * DRIVE_FOLDER_ID can be set as a Script Property to override the configured
+ * default folder below.
  * Deploy as a Web App that executes as the owner and is accessible to anyone.
  */
 function doPost(e) {
   try {
     var props = PropertiesService.getScriptProperties();
     var expected = props.getProperty('GOOGLE_APPS_SCRIPT_SECRET');
-    var folderId = props.getProperty('DRIVE_FOLDER_ID');
+    var folderId = props.getProperty('DRIVE_FOLDER_ID') || '1mnME3gY9fR_rNQnZQ6OOcVGKlTprMWOo';
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (!expected || !folderId || !constantTimeEqual(String(body.secret || ''), expected)) {
       return json({ success: false, error: 'Unauthorized or upload is not configured.' });
@@ -43,7 +45,11 @@ function doPost(e) {
     ].join('\n'));
     return json({ success: true, fileId: file.getId() });
   } catch (err) {
-    return json({ success: false, error: 'Drive upload failed.' });
+    var message = String(err && err.message || '');
+    if (/invalid file or folder id/i.test(message)) {
+      return json({ success: false, error: 'Drive folder is not accessible. Check the folder ID and the account that owns this script.' });
+    }
+    return json({ success: false, error: 'Drive upload failed. Check the folder permissions and Drive authorization.' });
   }
 }
 
