@@ -5,6 +5,7 @@ import {sendEnrollmentConfirmations} from "@/lib/enrollment-email";
 
 export const runtime="nodejs";
 const MAX_BYTES=5*1024*1024;
+const DEFAULT_GOOGLE_APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbx1umfQykzZacLnKGsEJTK2FAuz9HJGDpiyzpPAl2Akg-Y8tkG0yU9MlZDCfV4wrxP91g/exec";
 const MIME_EXT:Record<string,string>={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
 function validImage(bytes:Buffer,mime:string){
   if(mime==="image/jpeg")return bytes.length>3&&bytes[0]===0xff&&bytes[1]===0xd8&&bytes.indexOf(Buffer.from([0xff,0xd9]),2)>=0;
@@ -19,8 +20,8 @@ export async function POST(req:Request){
   const session=await createClient();
   const {data:{user}}=await session?.auth.getUser()??{data:{user:null}};
   if(!user)return NextResponse.json({error:"Sign in to submit your payment screenshot."},{status:401});
-  const endpoint=process.env.GOOGLE_APPS_SCRIPT_URL;
-  const secret=process.env.GOOGLE_APPS_SCRIPT_SECRET;
+  const endpoint=process.env.GOOGLE_APPS_SCRIPT_URL?.trim()||DEFAULT_GOOGLE_APPS_SCRIPT_URL;
+  const secret=process.env.GOOGLE_APPS_SCRIPT_SECRET?.trim()||process.env.UPLOAD_SECRET?.trim();
   if(!endpoint||!secret)return NextResponse.json({error:"Screenshot upload is not configured."},{status:503});
   let form:FormData;
   try{form=await req.formData()}catch{return NextResponse.json({error:"Invalid upload form."},{status:400})}
