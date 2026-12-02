@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {createClient} from "@/lib/supabase/server";
 import {createAdminClient} from "@/lib/supabase/admin";
-import {sendEnrollmentConfirmations} from "@/lib/enrollment-email";
+import {getAdminNotificationEmails,sendEnrollmentConfirmations} from "@/lib/enrollment-email";
 
 export const runtime="nodejs";
 const MAX_BYTES=5*1024*1024;
@@ -69,8 +69,7 @@ export async function POST(req:Request){
   const audit={...prior,drive_file_id:driveResult.fileId,screenshot_uploaded_at:payload.uploadTimestamp,screenshot_mime_type:mime};
   const {error:updateError}=await admin.from("payments").update({audit}).eq("id",payment.id).eq("status","pending");
   if(updateError)return NextResponse.json({error:"The screenshot was uploaded, but enrollment could not be updated. Contact support with your enrollment reference."},{status:503});
-  const {data:admins}=await admin.from("user_roles").select("user_id").eq("role","admin");
-  const adminEmails=await Promise.all((admins??[]).map(async({user_id})=>{const {data}=await admin.auth.admin.getUserById(user_id);return data.user?.email??null}));
-  const notification=await sendEnrollmentConfirmations({studentEmail:customerEmail,studentName:customerName,courseName:course.title,amount:Number(payment.amount),currency:payment.currency,orderId},adminEmails.filter((email):email is string=>Boolean(email)));
+  const adminEmails=await getAdminNotificationEmails(admin);
+  const notification=await sendEnrollmentConfirmations({studentEmail:customerEmail,studentName:customerName,courseName:course.title,amount:Number(payment.amount),currency:payment.currency,orderId},adminEmails);
   return NextResponse.json({ok:true,paymentStatus:"pending_verification",notificationsSent:notification.student&&notification.admins,notificationStatus:notification});
 }
