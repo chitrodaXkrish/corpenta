@@ -9,6 +9,7 @@ import {SiteHeader} from "@/components/site-header";
 export function PortalChrome(){
   const pathname=usePathname(),router=useRouter(),[busy,setBusy]=useState(false);
   const portal=pathname.startsWith("/student/");
+  if(pathname==="/admin"||pathname.startsWith("/admin/"))return null;
   async function logout(){setBusy(true);const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(url&&key)await createBrowserClient(url,key).auth.signOut();router.replace("/login");router.refresh()}
   return portal?<header className="student-portal-bar"><Link href="/student/dashboard" aria-label="Corpenta Global dashboard"><Image src="/logo.png" alt="Corpenta Global" width={88} height={78} priority/></Link><button type="button" onClick={logout} disabled={busy}>{busy?"Signing out…":"Log out"}</button></header>:<SiteHeader/>;
 }
