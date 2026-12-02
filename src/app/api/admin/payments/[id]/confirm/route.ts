@@ -1,20 +1,15 @@
 import {NextResponse} from "next/server";
 import {z} from "zod";
-import {createClient} from "@/lib/supabase/server";
-import {createAdminClient} from "@/lib/supabase/admin";
+import {requireAdminApi} from "@/lib/admin-auth";
 import {getAdminNotificationEmails,sendEnrollmentConfirmations} from "@/lib/enrollment-email";
 
 const uuid=z.string().uuid();
 export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   const {id}=await params;
   if(!uuid.safeParse(id).success)return NextResponse.json({error:"Invalid payment reference."},{status:400});
-  const session=await createClient();
-  const {data:{user}}=await session?.auth.getUser()??{data:{user:null}};
-  if(!user)return NextResponse.json({error:"Sign in required."},{status:401});
-  const {data:role}=await session!.from("user_roles").select("user_id").eq("user_id",user.id).eq("role","admin").maybeSingle();
-  if(!role)return NextResponse.json({error:"Admin access required."},{status:403});
-  const admin=createAdminClient();
-  if(!admin)return NextResponse.json({error:"Payment service is not configured."},{status:503});
+  const auth=await requireAdminApi();
+  if("response" in auth)return auth.response;
+  const admin=auth.db;
   const {data:payment}=await admin.from("payments").select("id,student_id,course_id,provider,provider_order_id,amount,currency,status,audit").eq("id",id).eq("provider","upi_manual").maybeSingle();
   if(!payment)return NextResponse.json({error:"Manual UPI payment was not found."},{status:404});
   if(payment.status!=="pending")return NextResponse.json({error:"This payment is not pending verification."},{status:409});
