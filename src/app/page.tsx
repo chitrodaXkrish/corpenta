@@ -5,6 +5,7 @@ import { createPageMetadata } from "@/lib/seo";
 import { PublicMarketTicker } from "@/components/public-market-ticker";
 import { HomeCourses } from "@/components/home-courses";
 import { FinancialGlobe } from "@/components/financial-globe";
+import { SessionClock } from "@/components/session-clock";
 
 export const metadata = createPageMetadata({
   title: "Currency Education for Clearer Market Decisions",
@@ -34,6 +35,8 @@ export default async function Home() {
   </section>
 
   <PublicMarketTicker/>
+
+  <SessionClock/>
 
   <section className="home-founder-section" aria-labelledby="home-founder-name">
     <div className="home-founder-portrait">

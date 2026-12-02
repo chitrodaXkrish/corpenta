@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test src/lib/market-sessions.test.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
