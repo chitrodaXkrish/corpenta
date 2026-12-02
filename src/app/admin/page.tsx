@@ -15,10 +15,10 @@ export default async function AdminHome({searchParams}:AdminHomeProps){
   const filters=await searchParams;
   const from=validDate(filters.from),to=validDate(filters.to),search=filters.search?.trim().toLowerCase()??"";
   const showAll=filters.view==="enrollments";
-  const [students,activeCount,sessions,recentPayments,courses]=await Promise.all([
+  const [students,activeCount,goLive,recentPayments,courses]=await Promise.all([
     db.from("profiles").select("id",{count:"exact",head:true}),
     db.from("enrollments").select("id",{count:"exact",head:true}).eq("status","active"),
-    db.from("live_classes").select("id",{count:"exact",head:true}).gte("starts_at",new Date().toISOString()).eq("status","scheduled"),
+    db.from("go_live_settings").select("is_published").eq("id",true).maybeSingle(),
     db.from("payments").select("id,amount,currency,status,created_at,provider_order_id").order("created_at",{ascending:false}).limit(8),
     getAdminCourses(db),
   ]);
@@ -64,7 +64,7 @@ export default async function AdminHome({searchParams}:AdminHomeProps){
       <article className="admin-kpi-card"><span className="admin-kpi-icon"><Users size={18}/></span><span className="admin-kpi-label">Registered students</span><strong>{students.count??0}</strong><small>Total student profiles</small></article>
       <article className="admin-kpi-card"><span className="admin-kpi-icon"><GraduationCap size={18}/></span><span className="admin-kpi-label">Active enrollments</span><strong>{activeCount.count??0}</strong><small>Students with course access</small></article>
       <article className="admin-kpi-card"><span className="admin-kpi-icon"><CircleDollarSign size={18}/></span><span className="admin-kpi-label">Verified collections</span><strong>{verified.length?collected:"—"}</strong><small>Confirmed payments only</small></article>
-      <article className="admin-kpi-card"><span className="admin-kpi-icon"><CalendarClock size={18}/></span><span className="admin-kpi-label">Upcoming classes</span><strong>{sessions.count??0}</strong><small>Scheduled sessions</small></article>
+      <article className="admin-kpi-card"><span className="admin-kpi-icon"><CalendarClock size={18}/></span><span className="admin-kpi-label">Go Live link</span><strong>{goLive.data?.is_published?"Live":"—"}</strong><small>{goLive.data?.is_published?"Published to students":"Not published"}</small></article>
     </section>
     <section className="admin-panel admin-enrollments-panel" id="enrollments">
       <header className="admin-section-heading"><div><span className="admin-eyebrow">ACADEMY MANAGEMENT</span><h2>{showAll?"All Enrollments":"Recent Enrollments"}</h2><p>Student registrations and payment review.</p></div><div className="admin-section-actions"><span className="admin-count-badge">{records.length} records</span>{!showAll&&<Link href={viewAllHref}>View all <ArrowUpRight size={15}/></Link>}</div></header>
@@ -98,7 +98,7 @@ export default async function AdminHome({searchParams}:AdminHomeProps){
     </section>
     <div className="admin-lower-grid">
       <section className="admin-panel admin-activity-panel"><header className="admin-section-heading"><div><span className="admin-eyebrow">LATEST ACTIVITY</span><h2>Recent payments</h2></div><Link href="/admin/finance">View payments <ArrowUpRight size={15}/></Link></header>{recentPayments.data?.length?<div className="admin-payment-list">{recentPayments.data.map((payment)=><div className="admin-payment-item" key={payment.id}><span className={`admin-payment-icon ${payment.status}`}><CircleDollarSign size={17}/></span><div><strong>{payment.provider_order_id||"Payment"}</strong><small>{new Date(payment.created_at).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"})} · {payment.status}</small></div><b>{amount(Number(payment.amount),payment.currency)}</b></div>)}</div>:<div className="admin-empty-state">No payment activity yet.</div>}</section>
-      <section className="admin-panel admin-shortcuts"><span className="admin-eyebrow">QUICK ACCESS</span><h2>Academy workspace</h2><p>Manage course content, student records, and scheduled learning sessions.</p><div><Link href="/admin/courses"><BookOpen size={16}/>Courses &amp; CMS<ArrowUpRight size={14}/></Link><Link href="/admin/students"><Users size={16}/>Student directory<ArrowUpRight size={14}/></Link><Link href="/admin/sessions"><CalendarClock size={16}/>Live classes<ArrowUpRight size={14}/></Link></div></section>
+      <section className="admin-panel admin-shortcuts"><span className="admin-eyebrow">QUICK ACCESS</span><h2>Academy workspace</h2><p>Manage course content, student records, and the published Go Live link.</p><div><Link href="/admin/courses"><BookOpen size={16}/>Courses &amp; CMS<ArrowUpRight size={14}/></Link><Link href="/admin/students"><Users size={16}/>Student directory<ArrowUpRight size={14}/></Link><Link href="/admin/sessions"><CalendarClock size={16}/>Go Live<ArrowUpRight size={14}/></Link></div></section>
     </div>
   </main>;
 }

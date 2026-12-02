@@ -14,7 +14,7 @@ const navigation=[
     {label:"Students",href:"/admin/students",icon:Users},
     {label:"Enrollments",href:"/admin?view=enrollments#enrollments",icon:ClipboardList},
     {label:"Scenarios",href:"/admin/scenarios",icon:ChartNoAxesCombined},
-    {label:"Live Classes",href:"/admin/sessions",icon:CalendarDays},
+    {label:"Go Live",href:"/admin/sessions",icon:CalendarDays},
   ]},
   {section:"FINANCE",items:[
     {label:"Payments & Collections",href:"/admin/finance",icon:WalletCards},
@@ -22,7 +22,7 @@ const navigation=[
   ]},
   {section:"SYSTEM",items:[{label:"Settings",href:"/admin/settings",icon:Settings}]},
 ];
-const pageTitles:Record<string,string>={"/admin":"Dashboard","/admin/courses":"Courses & CMS","/admin/students":"Students","/admin/scenarios":"Scenarios","/admin/sessions":"Live Classes","/admin/finance":"Payments & Collections","/admin/settings":"Settings"};
+const pageTitles:Record<string,string>={"/admin":"Dashboard","/admin/courses":"Courses & CMS","/admin/students":"Students","/admin/scenarios":"Scenarios","/admin/sessions":"Go Live","/admin/finance":"Payments & Collections","/admin/settings":"Settings"};
 
 export function AdminShell({children,adminEmail}:{children:React.ReactNode;adminEmail?:string}){
   const pathname=usePathname(),params=useSearchParams(),router=useRouter();

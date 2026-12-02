@@ -1,2 +1,12 @@
 import {requireAdmin} from "@/lib/admin";
-export default async function AdminSessions(){const {db}=await requireAdmin();const {data}=await db.from("live_classes").select("id,title,starts_at,status,platform").order("starts_at").limit(100);return <main className="page-main admin-page"><header className="admin-page-heading"><div><span className="admin-eyebrow">ACADEMY MANAGEMENT</span><h1>Live Classes</h1><p>Review upcoming Power Hour and scheduled learning sessions.</p></div></header><section className="admin-panel"><header className="admin-section-heading"><div><h2>Session schedule</h2><p>Upcoming sessions are listed first.</p></div><span className="admin-count-badge">{data?.length??0} sessions</span></header>{data?.length?<div className="admin-simple-table admin-session-table"><div className="admin-simple-table-head"><span>Session</span><span>Date &amp; time</span><span>Status</span><span>Platform</span></div>{data.map(session=><article className="admin-simple-table-row" key={session.id}><strong data-label="Session">{session.title}</strong><span data-label="Date & time">{new Date(session.starts_at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"})}</span><div data-label="Status"><span className={`admin-status-badge ${session.status==="scheduled"?"success":"pending"}`}>{session.status}</span></div><span data-label="Platform">{session.platform||"Not specified"}</span></article>)}</div>:<div className="admin-empty-state">No sessions have been scheduled.</div>}</section></main>}
+import {AdminGoLiveEditor} from "@/components/admin-go-live-editor";
+
+export default async function AdminSessions(){
+  const {db}=await requireAdmin();
+  const {data}=await db.from("go_live_settings").select("youtube_url,is_published,updated_at").eq("id",true).maybeSingle();
+  return <main className="page-main admin-page">
+    <header className="admin-page-heading"><div><span className="admin-eyebrow">ACADEMY MANAGEMENT</span><h1>Go Live</h1><p>Manage the YouTube link on the student Go Live button.</p></div></header>
+    <AdminGoLiveEditor youtubeUrl={data?.youtube_url??""} isPublished={Boolean(data?.is_published)}/>
+    <p className="admin-settings-note">Students must be signed in to see the Go Live button. Check the session audience and YouTube visibility before publishing the link.</p>
+  </main>;
+}
