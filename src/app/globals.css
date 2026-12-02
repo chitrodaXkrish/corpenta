@@ -2277,8 +2277,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .course-product-row.course-crypto-code .course-product-purchase strong{color:#fff8ea}
 .course-product-row.course-crypto-code .course-product-purchase small{color:#ead9bf}
 .course-product-row.course-crypto-code .course-product-purchase strong{color:#191923}
-.courses-page .page-heading h1{color:var(--ink);font-family:var(--display);font-weight:500;white-space:nowrap}
-@media(max-width:700px){.courses-page .page-heading h1{white-space:normal}}
+.courses-page .page-heading h1{color:var(--ink);font-family:var(--display);font-weight:500;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 .course-product-row.course-crypto-code .course-product-cta{background:#d87524;color:#fff8ea;border-color:#d87524}
 .course-product-row.course-crypto-code .course-product-cta:hover{background:#ef8b34;color:#fff}
 .course-product-row.course-crypto-code .course-product-purchase{align-self:end;justify-self:end}
@@ -2426,8 +2425,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .homepage-main .courses-section>.section-kicker{font-size:16px}
 
 /* Scroll reveal for titles without changing React-managed text nodes. */
-.text-reveal-title{opacity:0;transform:translateY(2rem);clip-path:inset(0 0 8% 0);transition:opacity .7s ease,transform .85s cubic-bezier(.16,1,.3,1),clip-path .85s cubic-bezier(.16,1,.3,1)}
-.text-reveal-title.is-text-visible{opacity:1;transform:translateY(0);clip-path:inset(0)}
+.text-reveal-title{opacity:0;transform:translateY(1rem);clip-path:none;transition:opacity .7s ease,transform .85s cubic-bezier(.16,1,.3,1)}
+.text-reveal-title.is-text-visible{opacity:1;transform:translateY(0);clip-path:none}
 @media(prefers-reduced-motion:reduce){.text-reveal-title,.text-reveal-title.is-text-visible{clip-path:none;opacity:1;transform:none;transition:none}}
 
 /* Full-bleed, taller homepage hero. */
