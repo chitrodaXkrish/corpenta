@@ -55,7 +55,7 @@ export function HeroMenu(){
         <div className="site-menu-top"><Link className="site-menu-wordmark" href="/" onClick={()=>setOpen(false)}>CORPENTA <span>GLOBAL</span></Link><button ref={closeRef} className="site-menu-close" type="button" aria-label="Close navigation menu" onClick={()=>setOpen(false)}><X size={21}/></button></div>
         <nav className="site-menu-primary" aria-label="Main pages">{primaryLinks.map(item=><Link prefetch href={item.href} key={item.href} onClick={()=>setOpen(false)}><item.icon className="site-menu-number" size={19} aria-hidden="true"/><span>{item.label}</span><ArrowUpRight className="site-menu-arrow" size={20}/></Link>)}</nav>
         <div className="site-menu-secondary">
-          <section><h2>STUDENT SPACE</h2><div className="site-menu-small-links">{studentLinks.map(item=><Link prefetch href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
+          <section><h2>STUDENT SPACE</h2><div className="site-menu-small-links">{studentLinks.map(item=><Link prefetch={item.href!=="/student/live-classes"} href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
           <section><h2>INFORMATION</h2><div className="site-menu-small-links">{legalLinks.map(item=><Link prefetch href={item.href} key={item.href} onClick={()=>setOpen(false)}>{item.label}</Link>)}</div></section>
         </div>
       </div>

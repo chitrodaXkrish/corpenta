@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {usePathname,useRouter,useSearchParams} from "next/navigation";
+import {usePathname,useSearchParams} from "next/navigation";
 import {createBrowserClient} from "@supabase/ssr";
 import {useState} from "react";
 import {BookOpen,CalendarDays,ChartNoAxesCombined,ChevronDown,ClipboardList,FileChartColumn,LayoutDashboard,LogOut,Menu,Settings,ShieldCheck,Users,WalletCards,X} from "lucide-react";
@@ -25,13 +25,13 @@ const navigation=[
 const pageTitles:Record<string,string>={"/admin":"Dashboard","/admin/courses":"Courses & CMS","/admin/students":"Students","/admin/scenarios":"Scenarios","/admin/sessions":"Go Live","/admin/finance":"Payments & Collections","/admin/settings":"Settings"};
 
 export function AdminShell({children,adminEmail}:{children:React.ReactNode;adminEmail?:string}){
-  const pathname=usePathname(),params=useSearchParams(),router=useRouter();
+  const pathname=usePathname(),params=useSearchParams();
   const [drawerOpen,setDrawerOpen]=useState(false),[busy,setBusy]=useState(false),[menuOpen,setMenuOpen]=useState(false);
   const isEnrollments=pathname==="/admin"&&params.get("view")==="enrollments";
   const isReports=pathname==="/admin/finance"&&params.get("view")==="reports";
   const title=isEnrollments?"Enrollments":isReports?"Financial Reports":pageTitles[pathname]??"Admin";
   const initials=adminEmail?.split("@")[0]?.slice(0,2).toUpperCase()||"CG";
-  async function logout(){setBusy(true);const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(url&&key)await createBrowserClient(url,key).auth.signOut();router.replace("/login");router.refresh()}
+  async function logout(){setBusy(true);const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(url&&key){const {error}=await createBrowserClient(url,key).auth.signOut();if(error){setBusy(false);return}}window.location.replace("/login")}
   function linkActive(href:string){if(href==="/admin")return pathname==="/admin"&&!isEnrollments;if(href.startsWith("/admin?"))return isEnrollments;if(href.includes("#reports"))return isReports;if(href==="/admin/finance")return pathname===href&&!isReports;return pathname===href||pathname.startsWith(`${href}/`)}
   return <div className="admin-app">
     {drawerOpen&&<button className="admin-drawer-scrim" aria-label="Close navigation" onClick={()=>setDrawerOpen(false)}/>}
